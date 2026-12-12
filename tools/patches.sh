@@ -8,7 +8,7 @@ for patch in "$dir"/*.patch "$dir"/*.diff; do
     key=${patch##*/}
     key=${key#gtel-}
     key=${key%.*}
-    project=${key/_/\/}
+    project=${key//_/\/}
     if git -C "$project" apply -R --check "$patch" 2>/dev/null; then
         echo "Present ${patch##*/}"
     else

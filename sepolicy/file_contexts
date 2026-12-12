@@ -1,0 +1,17 @@
+# J3 hardware nodes and legacy daemons
+/dev/mali0                           u:object_r:gpu_device:s0
+/dev/sprd_(gsp|jpg)                  u:object_r:graphics_device:s0
+/dev/sprd_(isp|scale|image|rotation)  u:object_r:camera_device:s0
+/dev/sprd_(vsp|vpp|coda7l)           u:object_r:video_device:s0
+/dev/sprd_sensor                     u:object_r:sensors_device:s0
+/dev/pn547                           u:object_r:nfc_device:s0
+/dev/(spipe|stty)_lte[0-9]+          u:object_r:j3_modem_device:s0
+/dev/sdiag_lte                       u:object_r:j3_modem_device:s0
+/dev/spipe_wcn[0-9]+                 u:object_r:j3_wcn_device:s0
+/dev/(sttybt0|download|gnss_download) u:object_r:j3_wcn_device:s0
+/(vendor|system/vendor)/bin/modem_control   u:object_r:j3_modem_exec:s0
+/system/bin/modemd                          u:object_r:j3_modem_exec:s0
+/(vendor|system/vendor)/bin/cp_diskserver   u:object_r:j3_modem_exec:s0
+/(vendor|system/vendor)/bin/refnotify       u:object_r:j3_modem_exec:s0
+/(vendor|system/vendor)/bin/(wcnd|download) u:object_r:j3_wcn_exec:s0
+/(vendor|system/vendor)/bin/gpsd            u:object_r:j3_gps_exec:s0

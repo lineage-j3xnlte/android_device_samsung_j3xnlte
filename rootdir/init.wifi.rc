@@ -1,0 +1,16 @@
+# Marlin uses a firmware mode file instead of the BCM sysfs path.
+on post-fs
+    mkdir /efs/wifi 0775 radio system
+    chown system wifi /efs/wifi/.mac.info
+    chmod 0660 /efs/wifi/.mac.info
+
+on post-fs-data
+    mkdir /data/hostapd 0770 system wifi
+    mkdir /data/misc/wifi 0770 wifi system
+    mkdir /data/misc/wifi/sockets 0770 wifi wifi
+    mkdir /data/misc/wifi/wpa_supplicant 0770 wifi wifi
+    write /data/misc/wifi/fwpath sta_mode
+    chmod 0660 /data/misc/wifi/fwpath
+    chown wifi wifi /data/misc/wifi/fwpath
+    chown wifi root /dev/rfkill
+    chmod 0660 /dev/rfkill

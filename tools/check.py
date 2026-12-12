@@ -7,7 +7,8 @@ import re
 import sys
 
 here = Path(__file__).resolve().parents[1]
-common = Path('device/samsung/sharkls-common')
+scx35 = Path('device/samsung/scx35-common')
+subprocess.run([sys.executable, here / 'tools/import-hardware.py', '--check'], check=True)
 vendor = Path('vendor/samsung/j3xlte/proprietary')
 issues = []
 
@@ -33,13 +34,23 @@ for project in projects:
     else:
         require(git(path, 'rev-parse', 'HEAD') == rev, f'Revision mismatch in {path}')
 
-for group in ('init', 'rootdir'):
-    folder = common / group
-    for name in re.findall(r'^LOCAL_SRC_FILES\s*:=\s*(\S+)', (folder / 'Android.mk').read_text(), re.M):
-        require((folder / name).is_file(), f'Missing {folder / name}')
-for name in ('manifest.xml', 'configs/media/media_codecs.xml', 'configs/media/media_profiles.xml'):
-    ET.parse(common / name)
-fstab = (common / 'recovery/recovery.fstab').read_text()
+for folder in [here / 'overlay', here / 'hardware/overlay', scx35 / 'overlay', scx35 / 'overlay-lineage']:
+    for xml in folder.rglob('*.xml'):
+        ET.parse(xml)
+for xml in (here / 'manifest.xml', here / 'hardware/configs/media/media_profiles.xml',
+            scx35 / 'configs/media/media_codecs.xml'):
+    ET.parse(xml)
+fstab = (here / 'rootdir/fstab.sc8830').read_text()
+require('sprd-sdhci' not in fstab and '/sdio_emmc/' in fstab, 'Wrong storage controller')
+require('persist.modem.l.enable=1' in (here / 'system.prop').read_text(), 'LTE is not enabled')
+require(not Path('device/samsung/sharkls-common').exists(),
+        'Old common checkout defines conflicting modules. Use a dedicated checkout.')
+for item in projects:
+    path = Path(item.get('path'))
+    if item.get('name').startswith('gtel3g/'):
+        patch = here / 'patches' / (str(path).replace('/', '_') + '.diff')
+        require(subprocess.run(['git', '-C', path, 'apply', '--check', '--reverse', patch]).returncode == 0,
+                'Apply the gtel3g patch for ' + str(path))
 for partition, mount in [('SYSTEM','system'),('KERNEL','boot'),('RECOVERY','recovery'),('userdata','data')]:
     require(re.search(r'/by-name/' + partition + r'\s+/' + mount + r'\s', fstab),
             f'Check recovery mapping for {mount}')
@@ -57,3 +68,4 @@ if issues:
     sys.exit('\n'.join(issues))
 print(f'Checked {len(projects)} dependencies, init files, XML, recovery mapping and blob inventory')
 subprocess.run(['make', '-f', str(here / 'tools/product.mk'), 'check'], check=True)
+subprocess.run(['make', '-f', str(here / 'tools/modules.mk'), 'check'], check=True)

@@ -24,11 +24,22 @@ prefix := PRODUCTS.$(product)
 copies := $($(prefix).PRODUCT_COPY_FILES)
 packages := $($(prefix).PRODUCT_PACKAGES)
 sources := $(foreach pair,$(copies),$(firstword $(subst :, ,$(pair))))
-local_sources := $(filter device/samsung/% vendor/samsung/% vendor/sprd/% frameworks/native/% frameworks/av/% device/common/%,$(sources))
+local_sources := $(filter device/samsung/% vendor/samsung/% vendor/sprd/% frameworks/native/% frameworks/av/% device/common/% packages/wallpapers/LivePicker/%,$(sources))
 missing := $(foreach src,$(local_sources),$(if $(wildcard $(src)),,$(src)))
 destinations := $(foreach pair,$(copies),$(word 2,$(subst :, ,$(pair))))
-required := fstab.sc8830 rild init.j3xnlte.rc hwcomposer.sc8830 camera.sc8830 NQNfcNci
+required := fstab.sc8830 rild init.board.rc init.sc8830.rc init.wifi.rc init.sc8830.usb.rc ueventd.sc8830.rc android.hardware.power@1.0-service.sc8830 android.hardware.bluetooth@1.0-service hwcomposer.sc8830 camera.sc8830 NQNfcNci
+parents := $(addprefix device/samsung/,scx30g-common scx35-common sprd-common)
+inherited := $(foreach p,$(parents),$(filter $(p)/BoardConfigCommon.mk,$(MAKEFILE_LIST)))
+edges := $(foreach p,$(tree) $(word 1,$(parents)) $(word 2,$(parents)),    $(PRODUCTS.$(p)/$(if $(filter $(tree),$(p)),j3xnlte,common).mk.INHERITS_FROM))
+props := $($(prefix).PRODUCT_DEFAULT_PROPERTY_OVERRIDES) $($(prefix).PRODUCT_PROPERTY_OVERRIDES)
 check:
+	@test "$(words $(inherited))" = 3
+	@test -z "$(filter-out $(edges),$(addsuffix /common.mk,$(parents)))"
+	@test "$(TARGET_BOARD_PLATFORM) $(TARGET_POWERHAL_VARIANT) $(BOARD_WLAN_DEVICE)" = "sc8830 scx35 sc2341"
+	@test "$(TARGET_SYSTEM_PROP)" = "$(tree)/system.prop"
+	@test -z "$(filter ro.adb.secure=0 ro.secure=0 ro.radio.modemtype=w,$(props))"
+	@test -z "$(filter libsecril-shim macloader nvitemd.rc,$(packages))"
+	@test -n "$(filter device/samsung/scx35-common/overlay,$($(prefix).DEVICE_PACKAGE_OVERLAYS))"
 	@test "$(words $(destinations))" = "$(words $(sort $(destinations)))" || { echo "Duplicate copy destinations"; exit 1; }
 	@test "$($(prefix).PRODUCT_CHARACTERISTICS)" = phone
 	@test "$($(prefix).PRODUCT_NAME)" = lineage_j3xnlte

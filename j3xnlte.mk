@@ -15,7 +15,13 @@
 LOCAL_PATH := device/samsung/j3xnlte
 
 $(call inherit-product, vendor/samsung/j3xlte/j3xlte-vendor.mk)
-$(call inherit-product, device/samsung/j3xnlte/common/scx30g.mk)
+DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay
+$(call inherit-product, device/samsung/scx30g-common/common.mk)
+$(call inherit-product, device/samsung/j3xnlte/hardware.mk)
+$(call inherit-product, frameworks/native/build/phone-xhdpi-1024-dalvik-heap.mk)
+
+PRODUCT_AAPT_CONFIG := normal hdpi xhdpi
+PRODUCT_AAPT_PREF_CONFIG := xhdpi
 
 TARGET_SCREEN_HEIGHT := 1280
 TARGET_SCREEN_WIDTH := 720

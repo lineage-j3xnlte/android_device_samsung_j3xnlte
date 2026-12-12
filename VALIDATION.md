@@ -2,18 +2,27 @@
 
 The checks used a partial Android checkout. The frameworks/base patch was checked against the affected AudioSystem.java source. No full Android build or device test was possible.
 
-## Source checks
+## gtel3g branch checks
+
+The test root had no device/samsung/sharkls-common directory. The hardware importer fetched the pinned commit directly. The Oreo product importer resolved all three gtel3g parent products and board makefiles. A separate GNU Make harness checked local module declarations and the existence of their sources. It does not compile C++ or run Soong.
+
+All 17 patches applied to clean inputs and a second pass recognized them. Three inherited patches generated whitespace warnings. The device .te file compiled together with public, private and vendor policy from LineageOS system/sepolicy e1729c3760a75945d7c6706633529326964f1aff using m4 and checkpolicy 3.8.1 in MLS mode with policy version 30. Android split policy generation, file contexts and runtime access checks remain untested.
 
 ~~~
+Verified 83 J3 hardware files
 Missing FN extra: bin/calibration_init
 Missing FN extra: firmware/libpn548ad_fw.so
-Checked 8 dependencies, init files, XML, recovery mapping and blob inventory
-Imported product and checked 179 copy sources for lineage_j3xnlte
+Checked 10 dependencies, init files, XML, recovery mapping and blob inventory
+Imported product and checked 191 copy sources for lineage_j3xnlte
+Resolved 13 local module declarations and their input files
 Present gtel-frameworks_native.patch
 Present gtel-hardware_interfaces.patch
 Present gtel-hardware_libhardware.patch
 Present gtel-system_core.patch
 Present bootable_recovery.diff
+Present device_samsung_scx30g-common.diff
+Present device_samsung_scx35-common.diff
+Present device_samsung_sprd-common.diff
 Present external_tinyalsa.diff
 Present frameworks_av.diff
 Present frameworks_base.diff
@@ -43,7 +52,9 @@ Present system_media.diff
 - system/media cab97b8deff12dbd7d04c48d1aab529f6efb10c0
 - gcc 26e93f6af47f7bd3a9beb5c102a5f45e19bfa38a
 
-## Kernel
+## Earlier standalone kernel test
+
+The kernel and module inputs are unchanged from the first branch. The results below are from that build. They do not test the new ramdisk.
 
 The 32-bit ARM build used GCC 4.8 and j3xnlte_defconfig. The legacy kernel emits compiler warnings, and DTC reports address and size cell warnings on /sdios. Verify all images on hardware before relying on them.
 

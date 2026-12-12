@@ -1,6 +1,8 @@
 # Sources
 
-The local common files combine the gtel3g and J3 sources below. The manifest pins runtime dependencies.
+The device configuration starts from the gtel3g product and the three upstream common trees. The first J3 port provided the camera, NFC, kernel packaging and radio settings. The hardware importer reads an explicit list of files from the pinned SharkLS common revision. The device manifest pins build dependencies.
+
+The SCX35 power service, USB script, media codecs and overlays are used directly. The SCX30G fstab and SCX35 init script were adapted for the phone. Common product changes are stored as three device_samsung_*.diff patches. The remaining platform patches are adapted from gtel3g and the earlier J3 hardware support work.
 
 - https://github.com/gtel3g/android_device_samsung_gtel3g/tree/e2585c3fb2b78e55b07a1dfa2f7f094496ee3afc
 - https://github.com/gtel3g/android_device_samsung_scx30g-common/tree/f2059efba5e04813a8d25d5cc09f644973963ec9

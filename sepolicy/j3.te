@@ -1,0 +1,14 @@
+# Initial device-specific policy. Expand only against logs from the handset.
+type j3_modem_device, dev_type;
+type j3_wcn_device, dev_type;
+type j3_modem, domain;
+type j3_modem_exec, exec_type, file_type, vendor_file_type;
+init_daemon_domain(j3_modem)
+type j3_wcn, domain;
+type j3_wcn_exec, exec_type, file_type, vendor_file_type;
+init_daemon_domain(j3_wcn)
+type j3_gps, domain;
+type j3_gps_exec, exec_type, file_type, vendor_file_type;
+init_daemon_domain(j3_gps)
+allow { j3_modem rild } j3_modem_device:chr_file rw_file_perms;
+allow { j3_wcn j3_gps hal_bluetooth_default } j3_wcn_device:chr_file rw_file_perms;

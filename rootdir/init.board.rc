@@ -1,0 +1,41 @@
+# SM-J320FN. No Broadcom GPIO toggles or tablet SIM count override.
+on early-init
+    mkdir /dev/rpipe 0550 radio radio
+    pipe 0660 /dev/rpipe/ril.vt.0
+    pipe 0660 /dev/rpipe/ril.vt.1
+    pipe 0660 /dev/rpipe/ril.vt.2
+
+on init
+    mkdir /efs 0771 radio system
+
+on post-fs
+    insmod /lib/modules/mali.ko
+    mkdir /efs/bluetooth 0775 radio system
+    setprop ro.bt.bdaddr_path /efs/bluetooth/bt_addr
+
+on post-fs-data
+    mkdir /data/nfc 0770 nfc nfc
+    mkdir /data/nfc/param 0770 nfc nfc
+    mkdir /data/system/gps 0771 system system
+
+on boot
+    chmod 0660 /dev/pn547
+    chown nfc nfc /dev/pn547
+    chown system system /sys/class/sec/tsp/cmd
+    chown system system /sys/class/sec/tsp/input/enabled
+    chown system camera /sys/class/flash_test/flash_test/flash_value
+    chown bluetooth bluetooth /dev/sttybt0
+    chmod 0660 /dev/sttybt0
+    chown bluetooth bluetooth /sys/class/rfkill/rfkill0/state
+    chmod 0660 /sys/class/rfkill/rfkill0/state
+
+on property:persist.modem.l.enable=1
+    start refnotify_l
+    start cp_diskserver_l
+
+on property:ro.modem.w.count=1
+    write /proc/sim/0 w
+
+on property:ro.modem.w.count=2
+    write /proc/sim/0 w
+    write /proc/sim/1 w
