@@ -4,7 +4,7 @@ Experimental gtel3g-based branch for **j3xnlte**. This branch has passed source 
 
 ## What supplies the platform
 
-Both the product and board configurations use gtel3g's **SCX30G → SCX35 → SPRD** inheritance chain. The three projects are pinned in [j3xnlte.xml](j3xnlte.xml). The patches in this repository adjust their product selection for the J3 in a dedicated Android checkout. The tablet repositories on GitHub remain unchanged.
+Both the product and board configurations use gtel3g's **SCX30G → SCX35 → SPRD** inheritance chain. The [local manifest](j3xnlte.xml) tracks this device on `lineage-15.1-gtel3g` and pins ten dependencies by commit. The three common forks contain the J3 product conditions directly. They preserve gtel3g defaults for other products. Use this branch throughout the organization, since the default branches vary.
 
 | Area | Source |
 |---|---|
@@ -18,15 +18,15 @@ There is no device/samsung/sharkls-common checkout. The [hardware inventory](har
 
 ## Build in a dedicated Android root
 
-Use a Linux host prepared for Android 8.1 builds with repo, Git, the Oreo toolchain and Python 3 for the helper scripts. Start from an empty directory to avoid conflicting module definitions and stale manifests from the earlier branch.
+Use a Linux host prepared for Android 8.1 builds with repo, Git, curl, the Oreo toolchain and Python 3 for the helper scripts. Start from an empty directory to avoid conflicting module definitions and stale manifests from the earlier branch.
 
 ```bash
 repo init -u https://github.com/LineageOS/android.git -b lineage-15.1
-tree=device/samsung/j3xnlte
-git clone -b lineage-15.1-gtel3g https://github.com/lineage-j3xnlte/android_device_samsung_j3xnlte.git "$tree"
 mkdir -p .repo/local_manifests
-cp "$tree/j3xnlte.xml" .repo/local_manifests/
+curl -fL https://raw.githubusercontent.com/lineage-j3xnlte/android_device_samsung_j3xnlte/lineage-15.1-gtel3g/j3xnlte.xml \
+    -o .repo/local_manifests/j3xnlte.xml
 repo sync -j4
+tree=device/samsung/j3xnlte
 python3 "$tree/tools/import-hardware.py"
 "$tree/tools/patches.sh" --check
 "$tree/tools/patches.sh" --apply
@@ -36,7 +36,9 @@ lunch lineage_j3xnlte-userdebug
 mka bacon
 ```
 
-The importer fetches a pinned Git revision into temporary storage. To reuse an existing donor clone outside the Android tree, pass `--from-git /path/to/clone`. Existing imports are verified in place. The patch helper modifies the local common, hardware and platform projects. It checks all patches before applying them and recognizes changes already present. The SPRD revision already excludes commit `18921edb5313bc8fa9220f90f96dd53d6889ecec`.
+The importer fetches a pinned Git revision into temporary storage. To reuse an existing donor clone outside the Android tree, pass `--from-git /path/to/clone`. Existing imports are verified in place. The patch helper checks all changes before applying them and skips changes already present. The checker verifies patch application and the SPRD composer file. The manifest pulls the original SPRD vendor source. The [composer revert](patches/vendor_sprd.diff) undoes `18921edb5313bc8fa9220f90f96dd53d6889ecec` during the patch step.
+
+For a later sync, refresh the local XML from the same URL first. Existing checkouts using a manually cloned device tree and locally patched common projects should start in a fresh directory to avoid conflicting project paths.
 
 ## What remains
 

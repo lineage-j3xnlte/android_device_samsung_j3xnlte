@@ -2,7 +2,7 @@
 
 The device configuration starts from the gtel3g product and the three upstream common trees. The first J3 port provided the camera, NFC, kernel packaging and radio settings. The hardware importer reads an explicit list of files from the pinned SharkLS common revision. The device manifest pins build dependencies.
 
-The SCX35 power service, USB script, media codecs and overlays are used directly. The SCX30G fstab and SCX35 init script were adapted for the phone. Common product changes are stored as three device_samsung_*.diff patches. The remaining platform patches are adapted from gtel3g and the earlier J3 hardware support work.
+The SCX35 power service, USB script, media codecs and overlays are used directly. The SCX30G fstab and SCX35 init script were adapted for the phone. The lineage-j3xnlte forks carry the J3 changes in each common.mk on lineage-15.1-gtel3g. The manifest lists the resulting revisions. The links below identify the original sources. The remaining platform patches are adapted from gtel3g and the earlier J3 hardware support work.
 
 - https://github.com/gtel3g/android_device_samsung_gtel3g/tree/e2585c3fb2b78e55b07a1dfa2f7f094496ee3afc
 - https://github.com/gtel3g/android_device_samsung_scx30g-common/tree/f2059efba5e04813a8d25d5cc09f644973963ec9
@@ -24,4 +24,4 @@ Tablet kernel DTS list reviewed for comparison
 
 - https://github.com/gtel3g/android_kernel_samsung_gtel3g/blob/628155b90d5b158a8bc75d84f47b8ec07d023d4b/arch/arm/boot/dts/Makefile
 
-The SPRD project in j3xnlte.xml uses the exact parent of the commit linked above. Retain the original copyright notices and licenses when redistributing. Obtain proprietary files only where authorized.
+The vendor_sprd.diff patch reverts the commit linked above. The resulting Git tree matches the parent commit `0fb371c47c9ce9634c5f3db2e3822b849e7a3c82`. Retain the original copyright notices and licenses when redistributing. Obtain proprietary files only where authorized.

@@ -1,13 +1,14 @@
 <manifest>
   <remote name="j3github" fetch="https://github.com/" />
-  <project name="djeman/android_kernel_samsung_sharkls" path="kernel/samsung/sharkls" remote="j3github" revision="048746da5c0c1a053e7bbcce2ef3303549303b28" />
-  <project name="iamsj7/android_vendor_samsung_j3xlte" path="vendor/samsung/j3xlte" remote="j3github" revision="469f48cbf10f6a6f1c698d5525ae05bcc32efa09" />
-  <project name="djeman/android_vendor_samsung_common" path="vendor/samsung/common" remote="j3github" revision="2ddd0f1db884790dfde75b5a0c03d0cbefaa0ea8" />
-  <project name="notnoelchannel2/android_vendor_sprd-2" path="vendor/sprd" remote="j3github" revision="0fb371c47c9ce9634c5f3db2e3822b849e7a3c82" />
-  <project name="LineageOS/android_hardware_samsung" path="hardware/samsung" remote="j3github" revision="66790eac14548304f400261bdd4fa9659b141a9c" />
-  <project name="LineageOS/android_external_sony_boringssl-compat" path="external/sony/boringssl-compat" remote="j3github" revision="a6bd2c1296d9a27db4406805b9e6cc9e06a83229" />
-  <project name="LineageOS/android_packages_resources_devicesettings" path="packages/resources/devicesettings" remote="j3github" revision="77d26ce36f81a8706cea64bc25d350a0b7899e3d" />
-  <project name="gtel3g/android_device_samsung_scx30g-common" path="device/samsung/scx30g-common" revision="f2059efba5e04813a8d25d5cc09f644973963ec9" remote="j3github" />
-  <project name="gtel3g/android_device_samsung_scx35-common" path="device/samsung/scx35-common" revision="0aaf867562cd158cbc53300271dd297ae12724b3" remote="j3github" />
-  <project name="gtel3g/android_device_samsung_sprd-common" path="device/samsung/sprd-common" revision="fa52c58a146fdc74a8262d94686687ddb616939f" remote="j3github" />
+  <project name="lineage-j3xnlte/android_device_samsung_j3xnlte" path="device/samsung/j3xnlte" remote="j3github" revision="refs/heads/lineage-15.1-gtel3g" />
+  <project name="lineage-j3xnlte/android_kernel_samsung_sharkls" path="kernel/samsung/sharkls" remote="j3github" revision="048746da5c0c1a053e7bbcce2ef3303549303b28" upstream="refs/heads/lineage-15.1-gtel3g" />
+  <project name="lineage-j3xnlte/android_vendor_samsung_j3xlte" path="vendor/samsung/j3xlte" remote="j3github" revision="469f48cbf10f6a6f1c698d5525ae05bcc32efa09" upstream="refs/heads/lineage-15.1-gtel3g" />
+  <project name="lineage-j3xnlte/android_vendor_samsung_common" path="vendor/samsung/common" remote="j3github" revision="2ddd0f1db884790dfde75b5a0c03d0cbefaa0ea8" upstream="refs/heads/lineage-15.1-gtel3g" />
+  <project name="notnoelchannel2/android_vendor_sprd-2" path="vendor/sprd" remote="j3github" revision="18921edb5313bc8fa9220f90f96dd53d6889ecec" upstream="refs/heads/lineage-15.1" />
+  <project name="LineageOS/android_hardware_samsung" path="hardware/samsung" remote="j3github" revision="66790eac14548304f400261bdd4fa9659b141a9c" upstream="refs/heads/lineage-15.1" />
+  <project name="LineageOS/android_external_sony_boringssl-compat" path="external/sony/boringssl-compat" remote="j3github" revision="a6bd2c1296d9a27db4406805b9e6cc9e06a83229" upstream="refs/heads/lineage-15.1" />
+  <project name="LineageOS/android_packages_resources_devicesettings" path="packages/resources/devicesettings" remote="j3github" revision="77d26ce36f81a8706cea64bc25d350a0b7899e3d" upstream="refs/heads/lineage-15.1" />
+  <project name="lineage-j3xnlte/android_device_samsung_scx30g-common" path="device/samsung/scx30g-common" revision="33346937846f8d5fc21a8ef295749afe9418ac28" remote="j3github" upstream="refs/heads/lineage-15.1-gtel3g" />
+  <project name="lineage-j3xnlte/android_device_samsung_scx35-common" path="device/samsung/scx35-common" revision="c7b0dd9fd8ab0422aa54f94e99c177438333da9a" remote="j3github" upstream="refs/heads/lineage-15.1-gtel3g" />
+  <project name="lineage-j3xnlte/android_device_samsung_sprd-common" path="device/samsung/sprd-common" revision="f735c83fe5d3351d6bcf2f87945ecf37e86a7580" remote="j3github" upstream="refs/heads/lineage-15.1-gtel3g" />
 </manifest>
