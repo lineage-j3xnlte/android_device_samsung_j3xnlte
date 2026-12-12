@@ -1,0 +1,11 @@
+<manifest>
+  <remote name="j3github" fetch="https://github.com/" />
+  <project name="djeman/android_kernel_samsung_sharkls" path="kernel/samsung/sharkls" remote="j3github" revision="048746da5c0c1a053e7bbcce2ef3303549303b28" />
+  <project name="djeman/android_device_samsung_sharkls-common" path="device/samsung/sharkls-common" remote="j3github" revision="43ac7d5b40d9c6f639846a02f4cebd452ab82972" />
+  <project name="iamsj7/android_vendor_samsung_j3xlte" path="vendor/samsung/j3xlte" remote="j3github" revision="469f48cbf10f6a6f1c698d5525ae05bcc32efa09" />
+  <project name="djeman/android_vendor_samsung_common" path="vendor/samsung/common" remote="j3github" revision="2ddd0f1db884790dfde75b5a0c03d0cbefaa0ea8" />
+  <project name="notnoelchannel2/android_vendor_sprd-2" path="vendor/sprd" remote="j3github" revision="0fb371c47c9ce9634c5f3db2e3822b849e7a3c82" />
+  <project name="LineageOS/android_hardware_samsung" path="hardware/samsung" remote="j3github" revision="66790eac14548304f400261bdd4fa9659b141a9c" />
+  <project name="LineageOS/android_external_sony_boringssl-compat" path="external/sony/boringssl-compat" remote="j3github" revision="a6bd2c1296d9a27db4406805b9e6cc9e06a83229" />
+  <project name="LineageOS/android_packages_resources_devicesettings" path="packages/resources/devicesettings" remote="j3github" revision="77d26ce36f81a8706cea64bc25d350a0b7899e3d" />
+</manifest>
